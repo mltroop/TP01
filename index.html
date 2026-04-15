@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InsightCanvas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Browser BI Workspace</p>
+          <h1>InsightCanvas</h1>
+          <p class="hero-copy">
+            Upload a CSV, explore metrics, group categories, and generate a
+            dashboard without needing PowerBI.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <label class="upload-card">
+            <span class="upload-label">Upload CSV</span>
+            <input id="fileInput" type="file" accept=".csv,text/csv" />
+            <span id="fileName">No file selected</span>
+          </label>
+          <button id="loadSampleBtn" class="secondary-button">
+            Load sample data
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel controls-panel">
+          <div class="panel-header">
+            <h2>Report Builder</h2>
+            <p>Pick dimensions, measures, and filters.</p>
+          </div>
+
+          <div class="control-grid">
+            <label>
+              Group by
+              <select id="groupBySelect"></select>
+            </label>
+
+            <label>
+              Measure
+              <select id="measureSelect"></select>
+            </label>
+
+            <label>
+              Aggregation
+              <select id="aggregationSelect">
+                <option value="sum">Sum</option>
+                <option value="avg">Average</option>
+                <option value="count">Count</option>
+                <option value="min">Min</option>
+                <option value="max">Max</option>
+              </select>
+            </label>
+
+            <label>
+              Chart type
+              <select id="chartTypeSelect">
+                <option value="bar">Bar</option>
+                <option value="line">Line</option>
+                <option value="donut">Donut</option>
+              </select>
+            </label>
+
+            <label>
+              Filter column
+              <select id="filterColumnSelect"></select>
+            </label>
+
+            <label>
+              Filter value
+              <select id="filterValueSelect"></select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="applyFilterBtn">Apply filter</button>
+            <button id="clearFiltersBtn" class="secondary-button">
+              Clear filters
+            </button>
+          </div>
+
+          <div>
+            <h3>Active filters</h3>
+            <div id="activeFilters" class="filter-chip-row empty-state">
+              No filters applied
+            </div>
+          </div>
+        </section>
+
+        <section class="kpi-grid" id="kpiGrid"></section>
+
+        <section class="panel chart-panel">
+          <div class="panel-header">
+            <h2>Visual</h2>
+            <p id="chartSummary">Upload data to generate a chart.</p>
+          </div>
+          <div id="chartArea" class="chart-area empty-chart">
+            <div class="empty-state">
+              Waiting for data. Upload a CSV or load the sample dataset.
+            </div>
+          </div>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-header">
+            <h2>Breakdown</h2>
+            <p>Aggregated table for the current view.</p>
+          </div>
+          <div class="table-wrap">
+            <table id="resultsTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel raw-panel">
+          <div class="panel-header">
+            <h2>Data Preview</h2>
+            <p id="datasetSummary">No dataset loaded.</p>
+          </div>
+          <div class="table-wrap">
+            <table id="previewTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
